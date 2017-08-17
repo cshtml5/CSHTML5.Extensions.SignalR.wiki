@@ -60,10 +60,11 @@ The output files are located in the "ES5" folder.
 - `npm install jquery-param`
 
 3. Go to the "ES5" folder and create a file named "entrypoint.js" with the following content:
-
+```js
 `'use strict'`
 var _signalRNoJquery = require('./signalR.js');`
 `module.exports={signalRNoJquery:_signalRNoJquery}`
+```
 
 4. Navigate to the "ES5" folder and execute the following command in the "Node.js Command Prompt":
 
@@ -73,10 +74,14 @@ var _signalRNoJquery = require('./signalR.js');`
 You now need to patch the output "bundle.js" file in the following way:
 
 FIND THE FOLLOWING LINE:
+```js
    `request.open(options.type, options.url);`
-ADD THE FOLLOWING CODE BEFORE:
-   `if (options.type === "GET" && options.data.data) options.url += '&data=${options.data.data}';`
+```
 
+ADD THE FOLLOWING CODE BEFORE:
+```js
+   `if (options.type === "GET" && options.data.data) options.url += '&data=${options.data.data}';`
+```
 
 That's all. You can now copy the resulting file "bundle.js" into the CSHTML5 SignalR project and replace the existing one.
 
